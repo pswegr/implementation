@@ -87,7 +87,7 @@ input:focus {
   border-radius: 999px;
   padding: spacing.$space-12 spacing.$space-18;
   background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  color: #fff;
+  color: var(--white);
   cursor: pointer;
 }
 
@@ -98,7 +98,7 @@ button:disabled {
 
 small {
   font-size: 0.8rem;
-  color: #ffb4ab;
+  color: var(--error);
 }
 
 .message {
@@ -107,7 +107,7 @@ small {
 }
 
 .message.error {
-  color: #ffb4ab;
+  color: var(--error);
 }
 
 @media (max-width: 920px) {

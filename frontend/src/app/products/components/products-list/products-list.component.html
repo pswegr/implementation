@@ -12,13 +12,12 @@
           type="search"
           [value]="vm.searchTerm"
           placeholder="by code or name"
-          (input)="onSearchTermChanged($event)"
-        />
+          (input)="onSearchTermChanged($event)"/>
       </label>
 
       <label>
         <span>Page size</span>
-        <select [value]="vm.pageSize" (change)="onPageSizeChanged($event)">
+        <select [value]="vm.pageSize" (change)="onPageSizeChanged($event)" id="pageSize">
           <option [value]="5">5</option>
           <option [value]="10">10</option>
           <option [value]="20">20</option>
@@ -81,15 +80,13 @@
       <button
         type="button"
         (click)="requestPreviousPage()"
-        [disabled]="vm.pageNumber === 1 || vm.loading"
-      >
+        [disabled]="vm.pageNumber === 1 || vm.loading">
         Previous
       </button>
       <button
         type="button"
         (click)="requestNextPage()"
-        [disabled]="vm.pageNumber >= vm.totalPages || vm.loading"
-      >
+        [disabled]="vm.pageNumber >= vm.totalPages || vm.loading">
         Next
       </button>
     </div>

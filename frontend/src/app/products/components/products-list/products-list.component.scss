@@ -188,7 +188,7 @@ button:disabled {
 }
 
 .message.error {
-  color: #ffb4ab;
+  color: var(--error);
 }
 
 @media (max-width: 920px) {
