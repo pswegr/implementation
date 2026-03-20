@@ -1,0 +1,125 @@
+@use '../../../../spacing' as spacing;
+
+:host {
+  display: block;
+}
+
+.panel {
+  backdrop-filter: blur(18px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: spacing.$space-24;
+  box-shadow: var(--shadow);
+}
+
+.form-panel {
+  align-self: start;
+}
+
+h2 {
+  margin: spacing.$space-0;
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 1.2rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: spacing.$space-16;
+  margin-bottom: spacing.$space-20;
+}
+
+.panel-header p,
+.message,
+label span,
+small {
+  color: var(--muted);
+}
+
+.panel-header p {
+  margin: spacing.$space-6 spacing.$space-0 spacing.$space-0;
+}
+
+.product-form {
+  display: grid;
+  gap: spacing.$space-16;
+}
+
+.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$space-8;
+}
+
+.product-form label span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  border: 1px solid var(--field-border);
+  border-radius: 14px;
+  background: var(--field);
+  padding: spacing.$space-12 spacing.$space-14;
+  color: var(--ink);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--field-focus);
+}
+
+.submit-button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: spacing.$space-12 spacing.$space-18;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+small {
+  font-size: 0.8rem;
+  color: #ffb4ab;
+}
+
+.message {
+  margin: spacing.$space-0;
+  font-size: 0.95rem;
+}
+
+.message.error {
+  color: #ffb4ab;
+}
+
+@media (max-width: 920px) {
+  .panel-header {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: spacing.$space-18;
+    border-radius: 20px;
+  }
+}

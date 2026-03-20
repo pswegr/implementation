@@ -1,0 +1,16 @@
+@ProductCatalog.Api_HostAddress = http://localhost:5000
+
+GET {{ProductCatalog.Api_HostAddress}}/api/v1/products?pageNumber=1&pageSize=5&searchTerm=usb&sortBy=code&sortDirection=desc
+Accept: application/json
+###
+
+POST {{ProductCatalog.Api_HostAddress}}/api/v1/products
+Content-Type: application/json
+
+{
+  "code": "PRD-010",
+  "name": "Ergonomic Chair",
+  "price": 399.99
+}
+
+###

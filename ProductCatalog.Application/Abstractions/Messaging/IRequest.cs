@@ -1,0 +1,5 @@
+namespace ProductCatalog.Application.Abstractions.Messaging;
+
+public interface IRequest<out TResponse>
+{
+}

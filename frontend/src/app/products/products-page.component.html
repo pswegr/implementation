@@ -1,0 +1,10 @@
+<main class="products-page">
+  <section class="layout">
+    <app-products-list-container
+      [refreshTrigger]="refreshTrigger()">
+    </app-products-list-container>
+    <app-create-product-container
+      (productCreated)="handleProductCreated()">
+    </app-create-product-container>
+  </section>
+</main>

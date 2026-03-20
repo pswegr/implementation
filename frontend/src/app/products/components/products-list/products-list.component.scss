@@ -1,0 +1,221 @@
+@use '../../../../spacing' as spacing;
+
+:host {
+  display: block;
+}
+
+.panel {
+  backdrop-filter: blur(18px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: spacing.$space-24;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin: spacing.$space-0;
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 1.2rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: spacing.$space-16;
+  margin-bottom: spacing.$space-20;
+}
+
+.panel-header p,
+.pager p,
+.message,
+label span {
+  color: var(--muted);
+}
+
+.panel-header p,
+.pager p {
+  margin: spacing.$space-6 spacing.$space-0 spacing.$space-0;
+}
+
+.filters {
+  display: flex;
+  gap: spacing.$space-12;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$space-8;
+}
+
+.filters label span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--field-border);
+  border-radius: 14px;
+  background: var(--field);
+  padding: spacing.$space-0 spacing.$space-12;
+  color: var(--ink);
+  height: 40px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--field-focus);
+}
+
+.table-shell {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--octonary-contrast);
+}
+
+[ngGrid] {
+  display: table;
+  width: 100%;
+  background-color: var(--septenary-contrast);
+  border-spacing: spacing.$space-0;
+}
+
+[ngGrid] th,
+[ngGrid] td {
+  padding: spacing.$space-0-75rem spacing.$space-1rem;
+}
+
+thead {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+tbody {
+  background-color: var(--octonary-contrast);
+}
+
+tbody [ngGridRow]:focus-within,
+tbody [ngGridRow]:hover {
+  background-color: rgba(28, 43, 68, 0.95);
+}
+
+[ngGridCell]:focus-within,
+[ngGridCell]:hover {
+  outline-offset: -1px;
+  outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+[ngGridCell]:first-child {
+  border-radius: 20px 0 0 20px;
+}
+
+[ngGridCell]:last-child {
+  border-radius: 0 20px 20px 0;
+}
+
+th button {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$space-8;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: spacing.$space-0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+th button span {
+  color: var(--accent);
+}
+
+.price-column {
+  text-align: right;
+}
+
+.empty-state {
+  padding: spacing.$space-32 spacing.$space-18;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: spacing.$space-12;
+  margin-top: spacing.$space-18;
+}
+
+.pager-actions {
+  display: inline-flex;
+  gap: spacing.$space-10;
+}
+
+.pager-actions button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: spacing.$space-12 spacing.$space-18;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  margin: spacing.$space-0 spacing.$space-0 spacing.$space-12;
+  font-size: 0.95rem;
+}
+
+.message.error {
+  color: #ffb4ab;
+}
+
+@media (max-width: 920px) {
+  .panel-header,
+  .pager {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters label {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: spacing.$space-18;
+    border-radius: 20px;
+  }
+
+  th,
+  td {
+    padding: spacing.$space-13 spacing.$space-12;
+    font-size: 0.95rem;
+  }
+}

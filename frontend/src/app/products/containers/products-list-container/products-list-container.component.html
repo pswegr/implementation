@@ -1,0 +1,10 @@
+@if (vm$ | async; as vm) {
+  <app-products-list
+    [vm]="vm"
+    (searchTermChanged)="changeSearchTerm($event)"
+    (pageSizeChanged)="changePageSize($event)"
+    (sortChanged)="changeSort($event)"
+    (previousPage)="previousPage(vm.pageNumber)"
+    (nextPage)="nextPage(vm.pageNumber, vm.totalPages)"
+  ></app-products-list>
+}

@@ -1,0 +1,97 @@
+<article class="panel">
+  <header class="panel-header">
+    <div>
+      <h2>Products</h2>
+      <p>{{ vm.totalCount }} item(s) found</p>
+    </div>
+
+    <div class="filters">
+      <label>
+        <span>Search</span>
+        <input
+          type="search"
+          [value]="vm.searchTerm"
+          placeholder="by code or name"
+          (input)="onSearchTermChanged($event)"
+        />
+      </label>
+
+      <label>
+        <span>Page size</span>
+        <select [value]="vm.pageSize" (change)="onPageSizeChanged($event)">
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  @if (vm.error) {
+    <p class="message error">{{ vm.error }}</p>
+  }
+
+  <div class="table-shell">
+    <table ngGrid>
+      <thead>
+        <tr ngGridRow>
+          <th ngGridCell>
+            <button ngGridCellWidget type="button" (click)="requestSort('code')">
+              Code <span>{{ sortMarker('code', vm.sortBy, vm.sortDirection) }}</span>
+            </button>
+          </th>
+          <th ngGridCell>
+            <button ngGridCellWidget type="button" (click)="requestSort('name')">
+              Name <span>{{ sortMarker('name', vm.sortBy, vm.sortDirection) }}</span>
+            </button>
+          </th>
+          <th ngGridCell class="price-column">
+            <button ngGridCellWidget type="button" (click)="requestSort('price')">
+              Price <span>{{ sortMarker('price', vm.sortBy, vm.sortDirection) }}</span>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (vm.loading) {
+          <tr ngGridRow>
+            <td ngGridCell colspan="3" class="empty-state">Loading products...</td>
+          </tr>
+        } @else if (vm.items.length === 0) {
+          <tr ngGridRow>
+            <td ngGridCell colspan="3" class="empty-state">No products match the current filters.</td>
+          </tr>
+        } @else {
+          @for (product of vm.items; track trackByProductId($index, product)) {
+            <tr ngGridRow>
+              <td ngGridCell>{{ product.code }}</td>
+              <td ngGridCell>{{ product.name }}</td>
+              <td ngGridCell class="price-column">{{ product.price | currency: 'USD' }}</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="pager">
+    <p>Page {{ vm.pageNumber }} of {{ vm.totalPages }}</p>
+
+    <div class="pager-actions">
+      <button
+        type="button"
+        (click)="requestPreviousPage()"
+        [disabled]="vm.pageNumber === 1 || vm.loading"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        (click)="requestNextPage()"
+        [disabled]="vm.pageNumber >= vm.totalPages || vm.loading"
+      >
+        Next
+      </button>
+    </div>
+  </footer>
+</article>

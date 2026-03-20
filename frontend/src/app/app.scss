@@ -1,0 +1,19 @@
+:host {
+  --septenary-contrast: rgba(19, 31, 51, 0.98);
+  --octonary-contrast: rgba(11, 19, 32, 0.98);
+  --bg: #09111f;
+  --ink: #edf3ff;
+  --muted: #96a9c3;
+  --panel: rgba(13, 22, 38, 0.9);
+  --border: rgba(148, 163, 184, 0.18);
+  --accent: #57d0ca;
+  --accent-dark: #23879d;
+  --field: rgba(16, 26, 42, 0.94);
+  --field-border: rgba(148, 163, 184, 0.22);
+  --field-focus: rgba(87, 208, 202, 0.18);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+
+  display: block;
+  min-height: 100vh;
+  background: var(--bg);
+}

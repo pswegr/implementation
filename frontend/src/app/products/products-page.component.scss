@@ -1,0 +1,44 @@
+@use '../../spacing' as spacing;
+
+:host {
+  display: block;
+}
+
+.products-page {
+  min-height: 100vh;
+  padding: spacing.$space-32 spacing.$space-20 spacing.$space-48;
+  color: var(--ink);
+}
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+  gap: spacing.$space-20;
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .products-page {
+    padding-top: spacing.$space-48;
+    padding-inline: spacing.$space-128;
+  }
+}
+
+@media (min-width: 1600px) {
+  .products-page {
+    padding-top: spacing.$space-72;
+    padding-inline: spacing.$space-256;
+  }
+}
+
+@media (max-width: 640px) {
+  .products-page {
+    padding-inline: spacing.$space-14;
+  }
+}

@@ -1,0 +1,18 @@
+@use './spacing' as spacing;
+
+/* You can add global styles to this file, and also import other style files */
+html,
+body {
+  margin: spacing.$space-0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
