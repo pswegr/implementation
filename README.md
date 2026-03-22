@@ -9,7 +9,7 @@ project showing:
 - CQRS with command/query handlers
 - FluentValidation with pipeline behavior
 - specification pattern for server-side paging, filtering, and sorting
-- Angular frontend with Reactive Forms and HttpClient
+- Angular frontend with Reactive Forms, signals, RxJS, and HttpClient
 - unit and integration tests
 
 ## Structure
@@ -19,7 +19,7 @@ project showing:
 - `ProductCatalog.Infrastructure` - EF Core context, repository, specification evaluator
 - `ProductCatalog.Api` - controllers, middleware, Swagger, startup
 - `ProductCatalog.Application.Tests` - handler + validator unit tests
-- `ProductCatalog.Api.IntegrationTests` - GET products endpoint integration test
+- `ProductCatalog.Api.IntegrationTests` - API integration and middleware tests
 - `frontend` - Angular client
 
 ## Development database
@@ -75,8 +75,7 @@ Versioned base path:
 cd frontend
 npm start
 ```
-
-The Angular dev server uses a proxy to forward `/api` requests to `http://localhost:5000`.
+The frontend calls `http://localhost:5000/api/v1` directly, so run `ProductCatalog.Api` on that address while developing.
 
 ## Tests
 
