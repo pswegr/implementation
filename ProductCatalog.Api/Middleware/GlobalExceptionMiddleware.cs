@@ -23,7 +23,6 @@ public sealed class GlobalExceptionMiddleware
         catch (ValidationException exception)
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
-            context.Response.ContentType = "application/problem+json";
 
             var problemDetails = new ValidationProblemDetails(
                 exception.Errors
@@ -37,14 +36,16 @@ public sealed class GlobalExceptionMiddleware
                 Type = "https://datatracker.ietf.org/doc/html/rfc9110#section-15.5.1"
             };
 
-            await context.Response.WriteAsJsonAsync(problemDetails);
+            await context.Response.WriteAsJsonAsync(
+                problemDetails,
+                options: null,
+                contentType: "application/problem+json");
         }
         catch (Exception exception)
         {
             _logger.LogError(exception, "Unhandled exception while processing request.");
 
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            context.Response.ContentType = "application/problem+json";
 
             var problemDetails = new ProblemDetails
             {
@@ -53,7 +54,10 @@ public sealed class GlobalExceptionMiddleware
                 Type = "https://datatracker.ietf.org/doc/html/rfc9110#section-15.6.1"
             };
 
-            await context.Response.WriteAsJsonAsync(problemDetails);
+            await context.Response.WriteAsJsonAsync(
+                problemDetails,
+                options: null,
+                contentType: "application/problem+json");
         }
     }
 }

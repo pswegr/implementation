@@ -29,6 +29,8 @@ interface CreateProductFormState extends CreateProductFormViewModel {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CreateProductContainerComponent {
+  private readonly codePattern = /^[A-Za-z0-9-]+$/;
+  private readonly maxPrice = 1_000_000;
   private readonly productsService = inject(ProductsService);
   private readonly state = signal<CreateProductFormState>(this.createInitialState());
 
@@ -134,6 +136,10 @@ export class CreateProductContainerComponent {
       return 'Code is required and must stay under 32 characters.';
     }
 
+    if (!this.codePattern.test(trimmedCode)) {
+      return 'Code may only contain letters, numbers, and dashes.';
+    }
+
     return null;
   }
 
@@ -152,6 +158,10 @@ export class CreateProductContainerComponent {
 
     if (!price.trim() || Number.isNaN(numericPrice) || numericPrice < 0.01) {
       return 'Price must be greater than zero.';
+    }
+
+    if (numericPrice > this.maxPrice) {
+      return `Price must be less than or equal to ${this.maxPrice}.`;
     }
 
     return null;

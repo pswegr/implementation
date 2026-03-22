@@ -44,6 +44,24 @@ describe('CreateProductContainerComponent', () => {
     expect(component.vm().errors.price).toBe('Price must be greater than zero.');
   });
 
+  it('rejects codes with characters the API does not allow', () => {
+    component.updateField({
+      field: 'code',
+      value: 'PRD 001'
+    });
+
+    expect(component.vm().errors.code).toBe('Code may only contain letters, numbers, and dashes.');
+  });
+
+  it('rejects prices above the API limit before submitting', () => {
+    component.updateField({
+      field: 'price',
+      value: '1000000.01'
+    });
+
+    expect(component.vm().errors.price).toBe('Price must be less than or equal to 1000000.');
+  });
+
   it('submits trimmed values, resets the form, and emits productCreated after success', async () => {
     productsService.createProduct.mockReturnValue(of({ id: 7 }));
 
